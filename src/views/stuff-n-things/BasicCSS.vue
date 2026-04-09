@@ -180,7 +180,7 @@ main {
   --size: 20px;
 
   display: flex;
-  gap: 0.25rem;
+  gap: 1rem;
   padding: 0.25rem;
 
   input[type="radio"],

@@ -43,12 +43,12 @@ function press(vals: string) {
         <span id="ibeam"></span>
       </div>
 
-      <div id="controls">
+      <!-- <div id="controls">
         <button @click="del">C</button>
         <button>Select</button>
         <button>Up</button>
         <button>Down</button>
-      </div>
+      </div> -->
 
       <div id="keypad">
         <button @click="press('1')">1<br /><br /></button>
@@ -78,42 +78,42 @@ main {
 }
 
 #phone {
+  position: relative;
+
   box-sizing: border-box;
   display: flex;
 
-  height: 600px;
-  width: 280px;
+  background-image: url("@/assets/nokia-3310.png");
+  background-size: contain;
+  min-height: 500px;
+  aspect-ratio: 17/40;
 
   flex-direction: column;
   justify-content: space-between;
-
-  padding: 30px;
-  padding-top: 100px;
-  padding-bottom: 50px;
-
-  background-color: #23293b;
-
-  border-top-left-radius: 50px 160px;
-  border-top-right-radius: 50px 160px;
-  border-bottom-left-radius: 36px 260px;
-  border-bottom-right-radius: 36px 260px;
 }
 
 #screen {
+  position: absolute;
+
   font-family: "Nokia Cellphone FC";
   font-size: 1.25rem;
+
+  top: 127.983px;
+  left: 14%;
+  height: 113px;
+  aspect-ratio: 7/5.15;
 
   color: black;
   background-color: #769c65;
   border: 1px solid black;
 
-  aspect-ratio: 7/4;
   padding: 4px;
   word-break: break-all;
   overflow: auto;
 }
 
 @keyframes blink {
+
   0%,
   50% {
     opacity: 1;
@@ -138,19 +138,26 @@ main {
 }
 
 #keypad {
+  position: absolute;
+
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 4px;
 }
 
-#keypad > button {
-  height: 56px;
+#keypad>button {
+  max-height: 8px;
+  max-width: 8px;
+  padding: 0;
+  overflow: hidden;
+  /* 
   font-size: 1.25rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif; */
 }
 
-@media (pointer: none), (pointer: coarse) {
+@media (pointer: none),
+(pointer: coarse) {
   body {
     display: contents;
   }

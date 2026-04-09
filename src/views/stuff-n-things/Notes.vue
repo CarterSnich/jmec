@@ -9,6 +9,8 @@ type Note = {
   content: string;
 };
 
+const isInfoShown = ref(false);
+
 const notes = useStorage<Record<string, Note>>("notes", {});
 
 const currentNoteID = ref<string>();
@@ -61,7 +63,13 @@ function deleteNote() {
 <template>
   <main>
     <div id="toolbar">
-      <h1>Notes</h1>
+      <h1>
+        Notes
+        <button id="info-button" @click="isInfoShown = true">
+          <i class="nf-icon"></i>
+        </button>
+      </h1>
+
       <button type="button" @click="isNewNote = true">Add</button>
     </div>
     <div class="card-group">
@@ -129,6 +137,22 @@ function deleteNote() {
         <button type="button" @click="deleteNote">Delete</button>
       </template>
     </Modal>
+
+    <Modal :is-open="isInfoShown" title="Notes info">
+      <template v-slot:body>
+        <p>
+          All notes are stored on the browser's
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">
+            Local Storage </a
+          >. Clearing this site's data will clear all notes. You can export all
+          notes before clearing.
+        </p>
+      </template>
+      <template v-slot:footer>
+        <button type="button" @click="isInfoShown = false">Close</button>
+      </template>
+    </Modal>
   </main>
 </template>
 
@@ -145,6 +169,16 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  h1 {
+    display: flex;
+  }
+}
+
+#info-button {
+  align-self: first baseline;
+  border: none;
+  padding: 0;
 }
 
 .card-description {
